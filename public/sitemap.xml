@@ -1,27 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://axst.se/</loc>
-    <lastmod>2026-03-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axst.se/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axst.se/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axst.se/"/>
   </url>
   <url>
-    <loc>https://axst.se/galleri</loc>
-    <lastmod>2026-03-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://axst.se/en/</loc>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axst.se/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axst.se/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axst.se/"/>
   </url>
   <url>
-    <loc>https://axst.se/kontakt</loc>
-    <lastmod>2026-03-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://axst.se/galleri/</loc>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axst.se/galleri/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axst.se/en/gallery/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axst.se/galleri/"/>
   </url>
   <url>
-    <loc>https://axst.se/gdpr</loc>
-    <lastmod>2026-03-11</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
+    <loc>https://axst.se/en/gallery/</loc>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axst.se/galleri/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axst.se/en/gallery/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axst.se/galleri/"/>
+  </url>
+  <url>
+    <loc>https://axst.se/kontakt/</loc>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axst.se/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axst.se/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axst.se/kontakt/"/>
+  </url>
+  <url>
+    <loc>https://axst.se/en/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axst.se/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axst.se/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axst.se/kontakt/"/>
+  </url>
+  <url>
+    <loc>https://axst.se/gdpr/</loc>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axst.se/gdpr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axst.se/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axst.se/gdpr/"/>
+  </url>
+  <url>
+    <loc>https://axst.se/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://axst.se/gdpr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axst.se/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axst.se/gdpr/"/>
   </url>
 </urlset>

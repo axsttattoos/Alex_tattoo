@@ -15,15 +15,15 @@ import { TranslationService } from '../../../services/translation.service';
     <header class="fixed top-0 left-0 w-full z-50 bg-brand-black/90 backdrop-blur-md border-b border-brand-gray/20">
       <div class="container mx-auto px-4 h-20 flex items-center justify-between">
         <!-- Logo -->
-        <a routerLink="/" class="text-2xl font-serif font-bold tracking-widest text-white hover:text-brand-gold transition-colors">
+        <a [routerLink]="path('home')" class="text-2xl font-serif font-bold tracking-widest text-white hover:text-brand-gold transition-colors">
           ALEX TATTOO
         </a>
 
         <!-- Desktop Menu -->
         <nav class="hidden md:flex items-center gap-8">
-          <a routerLink="/" routerLinkActive="text-brand-gold" [routerLinkActiveOptions]="{exact: true}" class="text-sm font-medium tracking-wide hover:text-brand-gold transition-colors">{{ t('nav_home') }}</a>
-          <a routerLink="/gallery" routerLinkActive="text-brand-gold" class="text-sm font-medium tracking-wide hover:text-brand-gold transition-colors">{{ t('nav_gallery') }}</a>
-          <a routerLink="/contact" routerLinkActive="text-brand-gold" class="text-sm font-medium tracking-wide hover:text-brand-gold transition-colors">{{ t('nav_contact') }}</a>
+          <a [routerLink]="path('home')" routerLinkActive="text-brand-gold" [routerLinkActiveOptions]="{exact: true}" class="text-sm font-medium tracking-wide hover:text-brand-gold transition-colors">{{ t('nav_home') }}</a>
+          <a [routerLink]="path('gallery')" routerLinkActive="text-brand-gold" class="text-sm font-medium tracking-wide hover:text-brand-gold transition-colors">{{ t('nav_gallery') }}</a>
+          <a [routerLink]="path('contact')" routerLinkActive="text-brand-gold" class="text-sm font-medium tracking-wide hover:text-brand-gold transition-colors">{{ t('nav_contact') }}</a>
           <a href="https://www.instagram.com/axst_tattoos?igsh=MTZkb2d0OW82dDN3cQ==" target="_blank" class="w-8 h-8 rounded-full border border-brand-gold text-brand-gold flex items-center justify-center hover:bg-brand-gold hover:text-black transition-all text-sm"><i class="pi pi-instagram"></i></a>
           <app-language-switcher />
         </nav>
@@ -43,9 +43,9 @@ import { TranslationService } from '../../../services/translation.service';
         </div>
         
         <nav class="flex flex-col gap-6">
-          <a (click)="visible = false" routerLink="/" routerLinkActive="text-brand-gold" [routerLinkActiveOptions]="{exact: true}" class="text-lg font-medium text-white hover:text-brand-gold transition-colors">{{ t('nav_home') }}</a>
-          <a (click)="visible = false" routerLink="/gallery" routerLinkActive="text-brand-gold" class="text-lg font-medium text-white hover:text-brand-gold transition-colors">{{ t('nav_gallery') }}</a>
-          <a (click)="visible = false" routerLink="/contact" routerLinkActive="text-brand-gold" class="text-lg font-medium text-white hover:text-brand-gold transition-colors">{{ t('nav_contact') }}</a>
+          <a (click)="visible = false" [routerLink]="path('home')" routerLinkActive="text-brand-gold" [routerLinkActiveOptions]="{exact: true}" class="text-lg font-medium text-white hover:text-brand-gold transition-colors">{{ t('nav_home') }}</a>
+          <a (click)="visible = false" [routerLink]="path('gallery')" routerLinkActive="text-brand-gold" class="text-lg font-medium text-white hover:text-brand-gold transition-colors">{{ t('nav_gallery') }}</a>
+          <a (click)="visible = false" [routerLink]="path('contact')" routerLinkActive="text-brand-gold" class="text-lg font-medium text-white hover:text-brand-gold transition-colors">{{ t('nav_contact') }}</a>
         </nav>
 
         <div class="mt-auto pt-8 border-t border-brand-gray/20 flex flex-col gap-4">
@@ -70,4 +70,5 @@ export class HeaderComponent {
   visible = false;
   private translation = inject(TranslationService);
   t = (key: string) => this.translation.t(key);
+  path = (page: import('../../../services/translation.service').SitePage) => this.translation.path(page);
 }

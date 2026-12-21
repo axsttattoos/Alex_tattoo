@@ -1,8 +1,7 @@
-import { Component, inject, computed, signal, OnInit } from '@angular/core';
+import { Component, inject, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
-import { SeoService } from '../../services/seo.service';
+import { Router, RouterLink } from '@angular/router';
 import { CloudinaryService } from '../../services/cloudinary.service';
 import { TranslationService } from '../../services/translation.service';
 import { DropdownModule } from 'primeng/dropdown';
@@ -21,6 +20,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
   imports: [
     CommonModule,
     FormsModule,
+    RouterLink,
     DropdownModule,
     InputTextModule,
     IconFieldModule,
@@ -62,21 +62,24 @@ import { toSignal } from '@angular/core/rxjs-interop';
     }
   `]
 })
-export class GalleryComponent implements OnInit {
+export class GalleryComponent {
   private cloudinaryService = inject(CloudinaryService);
-  private seo = inject(SeoService);
   private router = inject(Router);
   private translation = inject(TranslationService);
 
   t = (key: string) => this.translation.t(key);
+  path = (page: import('../../services/translation.service').SitePage) => this.translation.path(page);
+  lang = this.translation.lang;
 
-  ngOnInit(): void {
-    this.seo.update({
-      title: 'Galleri – Tatueringar i Göteborg | Alex Tattoo',
-      description: 'Se utvalda tatueringar inom blackwork, fineline och custom i Göteborg. Boka din tatuering idag.',
-      url: 'https://axst.se/galleri'
-    });
-  }
+
+  readonly styles = [
+    {sv:'Japanskt och neo-japanskt',en:'Japanese and neo-Japanese',svText:'Kompositioner med tydliga konturer, rytm och motiv som kan anpassas till större ytor, som arm eller ben.',enText:'Strong contours, rhythm and compositions that can follow larger areas such as arms or legs.'},
+    {sv:'Blackwork, dark art och ornamentalt',en:'Blackwork, dark art and ornamental',svText:'Svarta ytor och negativt utrymme skapar kontrast; placering och skala formar helheten.',enText:'Solid black and negative space build contrast; placement and scale shape the overall design.'},
+    {sv:'Anime, manga och grafiska motiv',en:'Anime, manga and graphic tattoos',svText:'Illustrativa linjer och grafiska former som kan tolkas till ett personligt originalmotiv.',enText:'Illustrative lines and graphic shapes interpreted as a personal original design.'},
+    {sv:'Fineline och texttatuering',en:'Fine-line and lettering',svText:'Linjebredd, bokstavsform och läsbarhet är viktiga när vi diskuterar ett mindre eller detaljerat motiv.',enText:'Line weight, letterform and legibility matter when discussing a small or detailed design.'},
+    {sv:'Svartgrått och färg',en:'Black and grey and colour',svText:'Ton, skuggning och färgkontrast används för att skapa djup och ett uttryck som passar motivet.',enText:'Tone, shading and colour contrast create depth and an expression suited to the design.'},
+    {sv:'Neo-traditionella motiv',en:'Neo-traditional tattoos',svText:'Tydliga silhuetter, dekorativa detaljer och dynamisk form som anpassas efter kroppen.',enText:'Distinct silhouettes, decorative details and dynamic shapes adapted to the body.'}
+  ];
 
   // Service state
   error = this.cloudinaryService.error;
@@ -165,6 +168,6 @@ export class GalleryComponent implements OnInit {
 
   bookSimilar(item: GalleryItem) {
     this.dialogVisible.set(false);
-    this.router.navigate(['/kontakt'], { queryParams: { ref: item.fullUrl } });
+    this.router.navigate([this.translation.path('contact')], { queryParams: { ref: item.fullUrl } });
   }
 }

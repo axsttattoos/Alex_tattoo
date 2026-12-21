@@ -1,13 +1,25 @@
 import { Injectable, inject } from '@angular/core';
 import { Title, Meta } from '@angular/platform-browser';
 import { DOCUMENT } from '@angular/common';
+import { Lang, SitePage, SITE_PATHS } from './translation.service';
 import { ContactInfo } from '../models/sheets.model';
 
-export interface SeoConfig {
-    title: string;
-    description: string;
-    url?: string;
-}
+const BASE = 'https://axst.se';
+const urlFor = (lang: Lang, page: SitePage) => BASE + SITE_PATHS[lang][page].replace(/\/?$/, '/');
+export const PAGE_SEO: Record<Lang, Record<SitePage, {title:string;description:string}>> = {
+    sv: {
+        home: {title:'Alex Stefani – Tatuerare i Göteborg | AXST Tattoos',description:'Alex Stefani på Unikum Tattoo i Göteborg. Över 12 års erfarenhet av personliga tatueringar: japanskt, blackwork, anime, grafiskt och fineline.'},
+        gallery:{title:'Tatueringsgalleri Göteborg | Alex Stefani – AXST Tattoos',description:'Se Alex Stefanis egna tatueringar i japansk stil, blackwork, anime, grafik, fineline, färg och svartgrått. Utforska portfolion i Göteborg.'},
+        contact:{title:'Boka tatuering i Göteborg | Alex Stefani – AXST Tattoos',description:'Boka en konsultation med Alex Stefani på Unikum Tattoo, Stigbergstorget 2 i Göteborg. Berätta om ditt personliga tatueringsprojekt.'},
+        privacy:{title:'Integritetspolicy | AXST Tattoos',description:'Information om hur AXST Tattoos hanterar personuppgifter och bokningsförfrågningar.'}
+    },
+    en: {
+        home:{title:'Alex Stefani – Tattoo Artist in Gothenburg | AXST Tattoos',description:'Custom tattoo artist Alex Stefani at Unikum Tattoo, Gothenburg, Sweden. Over 12 years of experience in Japanese, blackwork, anime, graphic and fine-line tattoos.'},
+        gallery:{title:'Tattoo Portfolio in Gothenburg | Alex Stefani – AXST Tattoos',description:'Explore original Japanese, blackwork, anime, graphic, fine-line, colour and black and grey tattoos by Alex Stefani in Gothenburg, Sweden.'},
+        contact:{title:'Book a Tattoo in Gothenburg | Alex Stefani – AXST Tattoos',description:'Request a tattoo consultation with Alex Stefani at Unikum Tattoo, Stigbergstorget 2 in Gothenburg, Sweden. Tell me about your custom tattoo idea.'},
+        privacy:{title:'Privacy Policy | AXST Tattoos',description:'How AXST Tattoos handles personal information and booking enquiries.'}
+    }
+};
 
 @Injectable({ providedIn: 'root' })
 export class SeoService {
@@ -15,83 +27,64 @@ export class SeoService {
     private meta = inject(Meta);
     private document = inject(DOCUMENT);
 
-    update(config: SeoConfig): void {
+    apply(lang: Lang, page: SitePage): void {
+        const config = PAGE_SEO[lang][page];
+        const url = urlFor(lang,page);
+        this.document.documentElement.lang = lang;
         this.titleService.setTitle(config.title);
-
-        this.meta.updateTag({ name: 'description', content: config.description });
-
-        // Open Graph
-        this.meta.updateTag({ property: 'og:title', content: config.title });
-        this.meta.updateTag({ property: 'og:description', content: config.description });
-        this.meta.updateTag({ property: 'og:type', content: 'website' });
-        this.meta.updateTag({ property: 'og:locale', content: 'sv_SE' });
-
-        if (config.url) {
-            this.meta.updateTag({ property: 'og:url', content: config.url });
-            this.setCanonical(config.url);
-        }
-
-        // Twitter Card
-        this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
-        this.meta.updateTag({ name: 'twitter:title', content: config.title });
-        this.meta.updateTag({ name: 'twitter:description', content: config.description });
+        this.meta.updateTag({name:'description',content:config.description});
+        this.meta.updateTag({property:'og:title',content:config.title});
+        this.meta.updateTag({property:'og:description',content:config.description});
+        this.meta.updateTag({property:'og:url',content:url});
+        this.meta.updateTag({property:'og:locale',content:lang==='sv'?'sv_SE':'en_GB'});
+        this.meta.updateTag({name:'twitter:title',content:config.title});
+        this.meta.updateTag({name:'twitter:description',content:config.description});
+        this.link('canonical', url);
+        this.link('alternate',urlFor('sv',page),'sv');
+        this.link('alternate',urlFor('en',page),'en');
+        this.link('alternate',urlFor('sv',page),'x-default');
+        this.meta.updateTag({name:'robots',content:'index, follow, max-image-preview:large'});
+        this.document.getElementById('schema-web-page')?.remove();
+        const script = this.document.createElement('script');
+        script.id = 'schema-web-page';
+        script.type = 'application/ld+json';
+        script.textContent = JSON.stringify({
+            '@context':'https://schema.org', '@type':page==='gallery'?'CollectionPage':page==='contact'?'ContactPage':'WebPage',
+            '@id':url+'#page', url, name:config.title, description:config.description, inLanguage:lang,
+            isPartOf:{'@type':'WebSite','@id':BASE+'/#website',name:'AXST Tattoos',url:BASE+'/'}
+        });
+        this.document.head.appendChild(script);
     }
-
-    private setCanonical(url: string): void {
-        let link = this.document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
+    private link(rel: string, href: string, lang?: string): void {
+        const selector = lang ? 'link[rel="'+rel+'"][hreflang="'+lang+'"]' : 'link[rel="'+rel+'"]';
+        let link = this.document.querySelector<HTMLLinkElement>(selector);
         if (!link) {
             link = this.document.createElement('link');
-            link.setAttribute('rel', 'canonical');
+            link.rel = rel;
+            if (lang) link.hreflang = lang;
             this.document.head.appendChild(link);
         }
-        link.setAttribute('href', url);
+        link.setAttribute('href', href);
     }
-
     injectLocalBusiness(contact: ContactInfo): void {
-        const existing = this.document.getElementById('schema-local-business');
-        if (existing) existing.remove();
-
+        this.document.getElementById('schema-local-business')?.remove();
+        const address = {'@type':'PostalAddress', streetAddress:contact.address || 'Stigbergstorget 2',addressLocality:'Göteborg',postalCode:'414 63',addressCountry:'SE'};
         const schema = {
-            '@context': 'https://schema.org',
-            '@type': 'TattooShop',
-            name: 'Alex Tattoo Göteborg',
-            url: 'https://axst.se',
-            description: 'Tatuerare i Göteborg specialiserad på blackwork, fineline och neo-traditionellt. Boka konsultation på axst.se.',
-            image: 'https://axst.se/images/Alex-Stefani-tattooer.JPG',
-            telephone: contact.phone,
-            email: contact.email,
-            address: {
-                '@type': 'PostalAddress',
-                streetAddress: contact.address,
-                addressLocality: 'Göteborg',
-                postalCode: '414 63',
-                addressCountry: 'SE'
-            },
-            geo: {
-                '@type': 'GeoCoordinates',
-                latitude: 57.6992,
-                longitude: 11.9340
-            },
-            openingHoursSpecification: [
-                {
-                    '@type': 'OpeningHoursSpecification',
-                    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-                    opens: '11:00',
-                    closes: '17:00'
-                }
-            ],
-            sameAs: [
-                'https://www.instagram.com/axst_tattoos',
-                'https://www.facebook.com/share/18QZXEdzWJ/',
-                'https://www.tiktok.com/@axst_tattoos'
-            ],
-            priceRange: '$$'
+            '@context':'https://schema.org',
+            '@graph': [
+                {'@type':'Person','@id':BASE+'/#alex-stefani',name:'Alex Stefani',jobTitle:'Tattoo artist',url:BASE+'/',image:BASE+'/images/Alex-Stefani-tattooer.JPG',
+                 workLocation:{'@id':BASE+'/#studio'},sameAs:['https://www.instagram.com/axst_tattoos','https://www.tiktok.com/@axst_tattoos','https://www.unikumtattoo.com/artists/alex/']},
+                {'@type':'LocalBusiness','@id':BASE+'/#axst',name:'AXST Tattoos',alternateName:'Alex Tattoo',url:BASE+'/',image:BASE+'/images/Alex-Stefani-tattooer.JPG',
+                 description:PAGE_SEO.sv.home.description,telephone:contact.phone,email:contact.email,address,location:{'@id':BASE+'/#studio'},
+                 sameAs:['https://www.instagram.com/axst_tattoos','https://www.tiktok.com/@axst_tattoos']},
+                {'@type':'Place','@id':BASE+'/#studio',name:'Unikum Tattoo',address},
+                {'@type':'WebSite','@id':BASE+'/#website',name:'AXST Tattoos',url:BASE+'/',inLanguage:['sv','en'],publisher:{'@id':BASE+'/#axst'}}
+            ]
         };
-
         const script = this.document.createElement('script');
         script.id = 'schema-local-business';
         script.type = 'application/ld+json';
-        script.text = JSON.stringify(schema);
+        script.textContent = JSON.stringify(schema).replace(/</g,'\\u003c');
         this.document.head.appendChild(script);
     }
 }

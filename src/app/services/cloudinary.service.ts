@@ -1,57 +1,57 @@
-
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, inject, signal, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of, timer } from 'rxjs';
-import { map, shareReplay, catchError, retry, timeout, tap } from 'rxjs/operators';
+import { map, shareReplay, catchError, retry, timeout, tap, startWith } from 'rxjs/operators';
 import { CloudinaryItem, GalleryItem } from '../models/sheets.model';
+import { GALLERY_SNAPSHOT } from '../data/gallery-snapshot';
 
-@Injectable({
-    providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class CloudinaryService {
     private http = inject(HttpClient);
-
+    private platform = inject(PLATFORM_ID);
     loading = signal(false);
     error = signal<string | null>(null);
-
-    // Cache the gallery response
     private gallery$: Observable<GalleryItem[]> | null = null;
+    private lastGood = this.mapItems(GALLERY_SNAPSHOT);
 
     getGallery(): Observable<GalleryItem[]> {
+        if (!isPlatformBrowser(this.platform)) return of(this.lastGood);
         if (!this.gallery$) {
-            this.loading.set(true);
+            this.loading.set(this.lastGood.length === 0);
             this.error.set(null);
-            this.gallery$ = this.http.get<{ items: CloudinaryItem[] }>('/api/gallery').pipe(
+            this.gallery$ = this.http.get<{ items: CloudinaryItem[] } | CloudinaryItem[]>('/api/gallery').pipe(
                 timeout(8_000),
                 retry({ count: 2, delay: (_, n) => timer(n * 1_000) }),
-                map(({ items }) => items.map(item => ({
-                    publicId: item.publicId,
-                    id: item.publicId,
-                    title: item.title || 'Untitled',
-                    description: item.description || '',
-                    category: item.tags?.[0] || 'Portfolio',
-                    imageUrl: this.toThumbnail(item.url),
-                    fullUrl: item.url,
-                    createdAt: item.createdAt,
-                    tags: item.tags
-                }))),
-                tap(() => this.loading.set(false)),
-                catchError(err => {
-                    console.error('Error fetching gallery from Cloudinary proxy', err);
-                    this.loading.set(false);
-                    this.error.set('Kunde inte ladda galleriet. Kontrollera att API:t körs och försök igen.');
-                    this.gallery$ = null;
-                    return of([] as GalleryItem[]);
+                map(response => {
+                    const source = Array.isArray(response) ? response : response.items;
+                    if (!Array.isArray(source)) throw new Error('Invalid gallery response');
+                    const items = this.mapItems(source);
+                    if (items.length) this.lastGood = items;
+                    return items.length ? items : this.lastGood;
                 }),
+                tap(() => this.loading.set(false)),
+                catchError(() => {
+                    this.loading.set(false);
+                    this.error.set('Kunde inte uppdatera galleriet. Försök igen senare.');
+                    this.gallery$ = null;
+                    return of(this.lastGood);
+                }),
+                startWith(this.lastGood),
                 shareReplay(1)
             );
         }
-        return this.gallery$!;
+        return this.gallery$;
     }
-
+    private mapItems(items: CloudinaryItem[]): GalleryItem[] {
+        return items.filter(item => item && item.publicId && item.url).map(item => ({
+            publicId:item.publicId,id:item.publicId,title:item.title || 'Tattoo',
+            description:item.description || '',category:item.category || item.tags?.[0] || 'Portfolio',
+            imageUrl:this.toThumbnail(item.url),fullUrl:item.fullUrl || item.url,createdAt:item.createdAt,tags:item.tags || []
+        }));
+    }
     private toThumbnail(url: string): string {
-        // Infogar Cloudinary-transformationer: 600px bred, auto-format (WebP/AVIF), auto-kvalitet
-        return url.replace('/upload/', '/upload/w_600,c_fill,f_auto,q_auto/');
+        return url.startsWith("https://res.cloudinary.com/") ? url.replace("/upload/", "/upload/w_600,c_limit,f_auto,q_auto/") : url;
     }
 
     refresh(): void {

@@ -23,8 +23,8 @@
 <section class="relative h-[90vh] flex items-center justify-center overflow-hidden bg-brand-black">
     <div class="absolute inset-0 z-0 opacity-40">
         <!-- Placeholder for hero background (video or image) -->
-        <img src="/images/back_tattoo.jpg" alt="Tattoo Background"
-            class="w-full h-full object-cover grayscale brightness-50">
+        <img src="/images/back_tattoo.jpg" alt=""
+            class="w-full h-full object-cover grayscale brightness-50" fetchpriority="high">
     </div>
     <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-transparent to-black/60 z-10"></div>
 
@@ -33,16 +33,16 @@
             style="text-shadow: 0 10px 30px rgba(0,0,0,0.5);">
             ALEX TATTOO
         </h1>
-        <h4 class="text-xl md:text-2xl font-serif font-bold text-white tracking-widest leading-none"
+        <p class="text-xl md:text-2xl font-serif font-bold text-white tracking-widest leading-none"
             style="text-shadow: 0 10px 30px rgba(0,0,0,0.5);">
             GÖTEBORG
-        </h4>
+        </p>
         <p class="google-sheet-text text-xl md:text-2xl text-brand-white/80 font-light tracking-wide max-w-2xl"
             [innerHTML]="t('hero_tagline') | formatText">
         </p>
         <div class="flex gap-4 mt-8">
-            <a routerLink="/kontakt" class="inline-block border border-brand-gold text-brand-gold px-6 py-2 rounded-full hover:bg-brand-gold hover:text-black transition-all uppercase text-sm tracking-wide font-bold">{{ t('home_cta_contact') }}</a>
-            <a routerLink="/galleri" class="inline-block border border-brand-gold text-brand-gold px-6 py-2 rounded-full hover:bg-brand-gold hover:text-black transition-all uppercase text-sm tracking-wide font-bold">{{ t('home_cta_gallery') }}</a>
+            <a [routerLink]="path('contact')" class="inline-block border border-brand-gold text-brand-gold px-6 py-2 rounded-full hover:bg-brand-gold hover:text-black transition-all uppercase text-sm tracking-wide font-bold">{{ t('home_cta_contact') }}</a>
+            <a [routerLink]="path('gallery')" class="inline-block border border-brand-gold text-brand-gold px-6 py-2 rounded-full hover:bg-brand-gold hover:text-black transition-all uppercase text-sm tracking-wide font-bold">{{ t('home_cta_gallery') }}</a>
         </div>
     </div>
 </section>
@@ -56,7 +56,7 @@
                 </div>
                 <!-- Optimized lazy loading for below-fold image -->
                 <img src="/images/Alex-Stefani-tattooer.JPG"
-                    alt="Alex Tattoo Artist" loading="lazy"
+                    alt="Alex Stefani – AXST Tattoos, Unikum Tattoo Göteborg" loading="lazy"
                     class="w-full h-full object-cover grayscale transition-all duration-700 relative z-10 shadow-2xl aspect-[3/4]">
             </div>
             <div class="flex flex-col gap-6">
@@ -67,6 +67,12 @@
                 <p class="google-sheet-text text-brand-white/70 text-lg leading-relaxed font-light"
                     [innerHTML]="t('about_text') | formatText">
                 </p>
+                <p class="text-brand-white/70 text-lg leading-relaxed font-light">
+                    {{ lang() === 'sv'
+                    ? 'Alex Stefani (AXST Tattoos) arbetar på Unikum Tattoo i Göteborg med över 12 års erfarenhet. Mina specialiteter omfattar japanska och neo-japanska tatueringar, neo-traditionellt, ornamentalt, blackwork, dark art, anime och manga, grafiska och illustrativa motiv, fineline, text, färg samt svart och gråskala.'
+                    : 'Alex Stefani (AXST Tattoos) is based at Unikum Tattoo in Gothenburg, Sweden, with over 12 years of experience. My specialties include Japanese and neo-Japanese tattoos, neo-traditional, ornamental, blackwork, dark art, anime and manga, graphic and illustrative designs, fine-line, lettering, colour and black and grey.' }}
+                </p>
+                <a href="https://www.unikumtattoo.com/artists/alex/" class="text-brand-gold hover:text-white underline underline-offset-4">{{ lang() === 'sv' ? 'Min artistprofil hos Unikum Tattoo' : 'My artist profile at Unikum Tattoo' }}</a>
             </div>
         </div>
     </div>
@@ -84,7 +90,7 @@
             @for (item of featuredItems(); track item.id; let i = $index) {
             <div class="relative group aspect-[3/4] overflow-hidden bg-brand-gray cursor-pointer"
                 (click)="openLightbox(i)">
-                <img [src]="item.imageUrl" [alt]="item.title"
+                <img [src]="item.imageUrl" [alt]="item.description || (item.title === 'Tattoo' ? (lang() === 'sv' ? 'Tatuering av Alex Stefani' : 'Tattoo by Alex Stefani') : item.title)" loading="lazy"
                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100">
                 <div
                     class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -133,7 +139,7 @@
         </p-dialog>
 
         <div class="text-center mt-16">
-            <a routerLink="/galleri" class="inline-block border border-brand-gold text-brand-gold px-6 py-2 rounded-full hover:bg-brand-gold hover:text-black transition-all uppercase text-sm tracking-wide font-bold">{{ t('home_view_all') }}</a>
+            <a [routerLink]="path('gallery')" class="inline-block border border-brand-gold text-brand-gold px-6 py-2 rounded-full hover:bg-brand-gold hover:text-black transition-all uppercase text-sm tracking-wide font-bold">{{ t('home_view_all') }}</a>
         </div>
     </div>
 </section>

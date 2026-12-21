@@ -2,10 +2,9 @@ import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule, AsyncPipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { GoogleSheetsService } from '../../services/google-sheets.service';
 import { TranslationService } from '../../services/translation.service';
-import { SeoService } from '../../services/seo.service';
 import { FormatTextPipe } from '../../pipes/format-text.pipe';
 import { MessageService } from 'primeng/api';
 import { InputTextModule } from 'primeng/inputtext';
@@ -27,6 +26,7 @@ const MAX_FILES = 3;
     CommonModule,
     AsyncPipe,
     ReactiveFormsModule,
+    RouterLink,
     InputTextModule,
     InputTextarea,
     ButtonModule,
@@ -40,17 +40,13 @@ const MAX_FILES = 3;
 })
 export class ContactComponent implements OnInit {
   private sheetService = inject(GoogleSheetsService);
-  private seo = inject(SeoService);
   private translation = inject(TranslationService);
 
   t = (key: string) => this.translation.t(key);
+  path = (page: import('../../services/translation.service').SitePage) => this.translation.path(page);
+  lang = this.translation.lang;
 
   ngOnInit(): void {
-    this.seo.update({
-      title: 'Boka tatuering i Göteborg – Kontakt | Alex Tattoo',
-      description: 'Boka en tatueringskonsultation i Göteborg eller skicka en förfrågan. Svarar inom 24 timmar.',
-      url: 'https://axst.se/kontakt'
-    });
 
     const refUrl = this.route.snapshot.queryParamMap.get('ref');
     if (refUrl) {

@@ -7,10 +7,12 @@
     "api": "node scripts/start-api.js",
     "dev": "npm run config && concurrently -n api,ng -c cyan,green \"node scripts/start-api.js\" \"ng serve\"",
     "start": "npm run config && ng serve",
-    "build": "npm run config && ng build",
+    "build": "npm run config && npm run seo:gallery && ng build",
+    "seo:gallery": "node scripts/snapshot-gallery.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:alex-tattoo": "node dist/alex-tattoo/server/server.mjs"
+    "serve:ssr:alex-tattoo": "node dist/alex-tattoo/server/server.mjs",
+    "seo:check": "node scripts/check-seo.mjs"
   },
   "private": true,
   "dependencies": {

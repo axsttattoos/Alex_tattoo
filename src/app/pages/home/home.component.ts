@@ -27,6 +27,8 @@ export class HomeComponent implements OnInit {
   private translation = inject(TranslationService);
 
   t = (key: string) => this.translation.t(key);
+  path = (page: import('../../services/translation.service').SitePage) => this.translation.path(page);
+  lang = this.translation.lang;
 
   loading = this.sheetService.loading;
   error = this.sheetService.error;
@@ -75,11 +77,6 @@ export class HomeComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.seo.update({
-      title: 'Alex Tattoo Göteborg | Blackwork & Fineline – axst.se',
-      description: 'Tatuerare i Göteborg specialiserad på blackwork, fineline och neo-traditionellt. Boka konsultation på axst.se.',
-      url: 'https://axst.se/'
-    });
 
     this.sheetService.getContact().pipe(take(1)).subscribe(contact => {
       this.seo.injectLocalBusiness(contact);

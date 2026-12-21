@@ -10,6 +10,7 @@ export interface GalleryItem {
 }
 
 export interface CloudinaryItem {
+    category?: string;
     publicId: string;
     url: string;
     fullUrl: string;

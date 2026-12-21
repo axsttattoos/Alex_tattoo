@@ -23,12 +23,12 @@ export class GoogleSheetsService {
     error = signal<string | null>(null);
 
     private mockContact: ContactInfo = {
-        studio_name: 'Alex Tattoo Studio',
-        city: 'Stockholm',
-        address: 'Exempelgatan 12',
-        email: 'contact@alextattoo.com',
-        phone: '+46 70 000 00 00',
-        open_hours: 'Mån–Fre 10–18',
+        studio_name: 'Unikum Tattoo',
+        city: '414 63 Göteborg',
+        address: 'Stigbergstorget 2',
+        email: 'axsttattoos@gmail.com',
+        phone: '+46 31 16 00 86',
+        open_hours: 'Mån–Fre 11–17',
     };
 
     loadAll(): Observable<SiteData> {
@@ -128,7 +128,7 @@ export class GoogleSheetsService {
         const out: Record<string, Record<string, string>> = {};
         for (const [key, sv, en] of rows) {
             if (!key) continue;
-            out[key] = { sv: sv ?? '', en: en ?? sv ?? '' };
+            out[key] = { sv: sv ?? '', en: en ?? '' };
         }
         return out;
     }
@@ -140,6 +140,7 @@ export class GoogleSheetsService {
             address: '',
             email: '',
             phone: '',
+            open_hours: '',
         };
 
         for (const [key, value] of rows) {
@@ -150,6 +151,6 @@ export class GoogleSheetsService {
             }
         }
 
-        return out;
+        return { ...this.mockContact, ...Object.fromEntries(Object.entries(out).filter(([, value]) => value.trim())) };
     }
 }
