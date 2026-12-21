@@ -125,7 +125,8 @@ export class GalleryComponent {
       items = items.filter(item =>
         item.title.toLowerCase().includes(query) ||
         item.description.toLowerCase().includes(query) ||
-        (item.tags || []).some(tag => tag.toLowerCase().includes(query))
+        (item.tags || []).some(tag => tag.toLowerCase().includes(query)) ||
+        (item.seo && [item.seo.title.sv, item.seo.title.en, item.seo.alt.sv, item.seo.alt.en, ...item.seo.terms].some(term => term.toLowerCase().includes(query)))
       );
     }
 
@@ -140,7 +141,7 @@ export class GalleryComponent {
     items.sort((a, b) => {
       if (sort === 'newest') return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
       if (sort === 'oldest') return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
-      if (sort === 'az') return a.title.localeCompare(b.title);
+      if (sort === 'az') return (a.seo?.title[this.lang()] || a.title).localeCompare(b.seo?.title[this.lang()] || b.title, this.lang());
       return 0;
     });
 

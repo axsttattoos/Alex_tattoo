@@ -5,6 +5,7 @@ import { Observable, of, timer } from 'rxjs';
 import { map, shareReplay, catchError, retry, timeout, tap, startWith } from 'rxjs/operators';
 import { CloudinaryItem, GalleryItem } from '../models/sheets.model';
 import { GALLERY_SNAPSHOT } from '../data/gallery-snapshot';
+import { PORTFOLIO_SEO } from '../data/portfolio-seo';
 
 @Injectable({ providedIn: 'root' })
 export class CloudinaryService {
@@ -27,8 +28,8 @@ export class CloudinaryService {
                     const source = Array.isArray(response) ? response : response.items;
                     if (!Array.isArray(source)) throw new Error('Invalid gallery response');
                     const items = this.mapItems(source);
-                    if (items.length) this.lastGood = items;
-                    return items.length ? items : this.lastGood;
+                    this.lastGood = items;
+                    return items;
                 }),
                 tap(() => this.loading.set(false)),
                 catchError(() => {
@@ -47,7 +48,8 @@ export class CloudinaryService {
         return items.filter(item => item && item.publicId && item.url).map(item => ({
             publicId:item.publicId,id:item.publicId,title:item.title || 'Tattoo',
             description:item.description || '',category:item.category || item.tags?.[0] || 'Portfolio',
-            imageUrl:this.toThumbnail(item.url),fullUrl:item.fullUrl || item.url,createdAt:item.createdAt,tags:item.tags || []
+            imageUrl:this.toThumbnail(item.url),fullUrl:item.fullUrl || item.url,createdAt:item.createdAt,tags:item.tags || [],
+            seo:PORTFOLIO_SEO[item.publicId]?.url === (item.fullUrl || item.url) ? PORTFOLIO_SEO[item.publicId] : undefined
         }));
     }
     private toThumbnail(url: string): string {

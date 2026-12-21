@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://axst.se/</loc>
     <xhtml:link rel="alternate" hreflang="sv" href="https://axst.se/"/>
@@ -17,12 +17,104 @@
     <xhtml:link rel="alternate" hreflang="sv" href="https://axst.se/galleri/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://axst.se/en/gallery/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://axst.se/galleri/"/>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788219318/IMG_4307_eiy8em.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788219317/IMG_4374_navu5b.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788219316/IMG_4443_cdw5ui.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788218795/IMG_4240_wchksx.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788218792/IMG_3327_clifz1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788218792/IMG_3964_z9fz4c.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788218792/IMG_4465_ww8pue.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788218792/IMG_4041_kueryo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788218790/IMG_4279_wajgcl.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788218789/IMG_4100_a0jt6v.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788218789/IMG_4238_mnk7mz.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788218789/IMG_4278_czgdl9.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788218788/IMG_4308_vwr9q7.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1779903181/IMG_3124_e2xics.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1779903177/IMG_3093_fninpa.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1779903175/IMG_3167_sau5o9.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1778066793/IMG_2973_xvicvg.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1778066791/IMG_2939_styxkn.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1778066790/IMG_2861_vhjjd0.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1778066789/IMG_2975_ia7lxn.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1775078163/IMG_2373_uw5hy8.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1775078161/IMG_2704_ooktmk.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1775078161/IMG_2545_ob6w4d.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772716432/IMG_2450_qbhidx.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772716165/IMG_4691_dsnbc4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772715024/IMG_2442_jiatmt.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772715022/IMG_2449_esilwr.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772715022/IMG_2443_jnnvjg.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772715020/IMG_4687_fgzuhy.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772714576/IMG_8587_mobqpd.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772714573/IMG_4700_gydh2v.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772714570/IMG_1020_aduk7o.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772714569/IMG_1170_ljuag0.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772714569/IMG_1118_g8xsnp.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772714568/IMG_1451_pw1gtd.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772714289/IMG_2289_s49ghv.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772714179/IMG_9939_wruklp.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772713485/IMG_1139_hkelnk.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772713483/IMG_4689_fdw87z.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772713482/IMG_4692_nyolsx.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772713482/IMG_0969_c6hvku.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772713482/IMG_4690_zm2kiy.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772713482/IMG_4686_rhu147.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772713482/IMG_4694_mq2r0f.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772713481/IMG_4697_yrlhpl.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772713481/IMG_4693_uoxqbf.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://axst.se/en/gallery/</loc>
     <xhtml:link rel="alternate" hreflang="sv" href="https://axst.se/galleri/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://axst.se/en/gallery/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://axst.se/galleri/"/>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788219318/IMG_4307_eiy8em.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788219317/IMG_4374_navu5b.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788219316/IMG_4443_cdw5ui.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788218795/IMG_4240_wchksx.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788218792/IMG_3327_clifz1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788218792/IMG_3964_z9fz4c.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788218792/IMG_4465_ww8pue.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788218792/IMG_4041_kueryo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788218790/IMG_4279_wajgcl.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788218789/IMG_4100_a0jt6v.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788218789/IMG_4238_mnk7mz.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788218789/IMG_4278_czgdl9.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788218788/IMG_4308_vwr9q7.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1779903181/IMG_3124_e2xics.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1779903177/IMG_3093_fninpa.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1779903175/IMG_3167_sau5o9.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1778066793/IMG_2973_xvicvg.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1778066791/IMG_2939_styxkn.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1778066790/IMG_2861_vhjjd0.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1778066789/IMG_2975_ia7lxn.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1775078163/IMG_2373_uw5hy8.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1775078161/IMG_2704_ooktmk.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1775078161/IMG_2545_ob6w4d.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772716432/IMG_2450_qbhidx.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772716165/IMG_4691_dsnbc4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772715024/IMG_2442_jiatmt.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772715022/IMG_2449_esilwr.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772715022/IMG_2443_jnnvjg.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772715020/IMG_4687_fgzuhy.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772714576/IMG_8587_mobqpd.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772714573/IMG_4700_gydh2v.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772714570/IMG_1020_aduk7o.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772714569/IMG_1170_ljuag0.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772714569/IMG_1118_g8xsnp.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772714568/IMG_1451_pw1gtd.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772714289/IMG_2289_s49ghv.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772714179/IMG_9939_wruklp.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772713485/IMG_1139_hkelnk.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772713483/IMG_4689_fdw87z.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772713482/IMG_4692_nyolsx.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772713482/IMG_0969_c6hvku.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772713482/IMG_4690_zm2kiy.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772713482/IMG_4686_rhu147.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772713482/IMG_4694_mq2r0f.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772713481/IMG_4697_yrlhpl.jpg</image:loc></image:image>
+    <image:image><image:loc>https://res.cloudinary.com/dgp6lc4xj/image/upload/v1772713481/IMG_4693_uoxqbf.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://axst.se/kontakt/</loc>

@@ -1,3 +1,5 @@
+import type { PortfolioSeo } from '../data/portfolio-seo';
+
 export interface GalleryItem {
     id: number | string; // Changed to allow string ID from Cloudinary
     title: string;
@@ -6,7 +8,8 @@ export interface GalleryItem {
     imageUrl: string;
     fullUrl: string;
     createdAt: string;
-    tags?: string[]; // Added tags
+    tags?: string[]; // Existing gallery filters
+    seo?: PortfolioSeo;
 }
 
 export interface CloudinaryItem {
