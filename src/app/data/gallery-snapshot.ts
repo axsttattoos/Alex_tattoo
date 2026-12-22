@@ -2,6 +2,198 @@ import { CloudinaryItem } from '../models/sheets.model';
 // Public tattoo-folder asset listing from Cloudinary; refresh during approved builds.
 export const GALLERY_SNAPSHOT: CloudinaryItem[] = [
   {
+    "publicId": "pink-peony-forearm-alex-stefani-gothenburg",
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889172/pink-peony-forearm-alex-stefani-gothenburg.jpg",
+    "fullUrl": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889172/pink-peony-forearm-alex-stefani-gothenburg.jpg",
+    "createdAt": "2026-12-21T21:39:32+00:00",
+    "tags": [
+      "Colour",
+      "Floral",
+      "Forearm",
+      "Neo-traditional"
+    ],
+    "title": "Pink peony forearm tattoo",
+    "description": "Pink floral peony with layered petals and darker leaves on the forearm by Alex Stefani in Gothenburg",
+    "category": "Colour"
+  },
+  {
+    "publicId": "seaweed-botanical-forearm-alex-stefani-gothenburg",
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889168/seaweed-botanical-forearm-alex-stefani-gothenburg.png",
+    "fullUrl": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889168/seaweed-botanical-forearm-alex-stefani-gothenburg.png",
+    "createdAt": "2026-12-21T21:39:28+00:00",
+    "tags": [
+      "Blackwork",
+      "Botanical",
+      "Forearm",
+      "Linework"
+    ],
+    "title": "Seaweed-inspired botanical forearm tattoo",
+    "description": "Flowing seaweed-like botanical linework along the forearm by Alex Stefani in Gothenburg",
+    "category": "Blackwork"
+  },
+  {
+    "publicId": "seaweed-botanical-upper-arm-alex-stefani-gothenburg",
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889164/seaweed-botanical-upper-arm-alex-stefani-gothenburg.png",
+    "fullUrl": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889164/seaweed-botanical-upper-arm-alex-stefani-gothenburg.png",
+    "createdAt": "2026-12-21T21:39:24+00:00",
+    "tags": [
+      "Blackwork",
+      "Botanical",
+      "Linework",
+      "Upper arm"
+    ],
+    "title": "Seaweed-inspired botanical upper arm tattoo",
+    "description": "Flowing seaweed-like botanical forms on the upper arm by Alex Stefani in Gothenburg",
+    "category": "Blackwork"
+  },
+  {
+    "publicId": "raccoon-clown-thigh-alex-stefani-gothenburg",
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889161/raccoon-clown-thigh-alex-stefani-gothenburg.png",
+    "fullUrl": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889161/raccoon-clown-thigh-alex-stefani-gothenburg.png",
+    "createdAt": "2026-12-21T21:39:21+00:00",
+    "tags": [
+      "Animals",
+      "Black and grey",
+      "Illustrative",
+      "Thigh"
+    ],
+    "title": "Raccoon clown thigh tattoo",
+    "description": "Illustrative raccoon wearing a patterned clown costume on the thigh by Alex Stefani in Gothenburg",
+    "category": "Animals"
+  },
+  {
+    "publicId": "skeleton-and-skulls-thigh-alex-stefani-gothenburg",
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889156/skeleton-and-skulls-thigh-alex-stefani-gothenburg.png",
+    "fullUrl": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889156/skeleton-and-skulls-thigh-alex-stefani-gothenburg.png",
+    "createdAt": "2026-12-21T21:39:16+00:00",
+    "tags": [
+      "Black and grey",
+      "Dark art",
+      "Illustrative",
+      "Thigh"
+    ],
+    "title": "Skeleton and skulls thigh tattoo",
+    "description": "Black and grey skeleton surrounded by skulls on the thigh by Alex Stefani in Gothenburg",
+    "category": "Black and grey"
+  },
+  {
+    "publicId": "bird-chrysanthemum-blackwork-backpiece-alex-stefani-gothenburg",
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889152/bird-chrysanthemum-blackwork-backpiece-alex-stefani-gothenburg.png",
+    "fullUrl": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889152/bird-chrysanthemum-blackwork-backpiece-alex-stefani-gothenburg.png",
+    "createdAt": "2026-12-21T21:39:12+00:00",
+    "tags": [
+      "Backpiece",
+      "Blackwork",
+      "Floral",
+      "Japanese"
+    ],
+    "title": "Bird and chrysanthemum blackwork backpiece",
+    "description": "Large blackwork backpiece with a bird, spread wings and floral elements by Alex Stefani in Gothenburg",
+    "category": "Backpiece"
+  },
+  {
+    "publicId": "deadpool-teddy-forearm-alex-stefani-gothenburg",
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889149/deadpool-teddy-forearm-alex-stefani-gothenburg.png",
+    "fullUrl": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889149/deadpool-teddy-forearm-alex-stefani-gothenburg.png",
+    "createdAt": "2026-12-21T21:39:09+00:00",
+    "tags": [
+      "Colour",
+      "Comic",
+      "Forearm",
+      "Illustrative"
+    ],
+    "title": "Deadpool with teddy bear forearm tattoo",
+    "description": "Colourful comic-inspired Deadpool holding a teddy bear on the forearm by Alex Stefani in Gothenburg",
+    "category": "Colour"
+  },
+  {
+    "publicId": "sword-playing-card-torso-alex-stefani-gothenburg",
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889144/sword-playing-card-torso-alex-stefani-gothenburg.png",
+    "fullUrl": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889144/sword-playing-card-torso-alex-stefani-gothenburg.png",
+    "createdAt": "2026-12-21T21:39:04+00:00",
+    "tags": [
+      "Blackwork",
+      "Graphic",
+      "Torso"
+    ],
+    "title": "Sword and playing card torso tattoo",
+    "description": "Graphic sword crossing a playing card on the torso by Alex Stefani in Gothenburg",
+    "category": "Blackwork"
+  },
+  {
+    "publicId": "japanese-bird-chrysanthemum-backpiece-alex-stefani-gothenburg",
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889138/japanese-bird-chrysanthemum-backpiece-alex-stefani-gothenburg.png",
+    "fullUrl": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889138/japanese-bird-chrysanthemum-backpiece-alex-stefani-gothenburg.png",
+    "createdAt": "2026-12-21T21:38:58+00:00",
+    "tags": [
+      "Backpiece",
+      "Blackwork",
+      "Floral",
+      "Japanese"
+    ],
+    "title": "Japanese-inspired bird and chrysanthemum backpiece",
+    "description": "Large back tattoo with a bird, chrysanthemums, sweeping feathers and strong dark contrast by Alex Stefani in Gothenburg",
+    "category": "Backpiece"
+  },
+  {
+    "publicId": "round-orange-forearm-tattoo-alex-stefani-gothenburg",
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889130/round-orange-forearm-tattoo-alex-stefani-gothenburg.png",
+    "fullUrl": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889130/round-orange-forearm-tattoo-alex-stefani-gothenburg.png",
+    "createdAt": "2026-12-21T21:38:50+00:00",
+    "tags": [
+      "Colour",
+      "Forearm",
+      "Graphic"
+    ],
+    "title": "Round orange forearm tattoo",
+    "description": "Small circular orange motif with segmented interior and dark outlines on the forearm by Alex Stefani in Gothenburg",
+    "category": "Colour"
+  },
+  {
+    "publicId": "portrait-and-flowers-thigh-alex-stefani-gothenburg",
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889127/portrait-and-flowers-thigh-alex-stefani-gothenburg.png",
+    "fullUrl": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889127/portrait-and-flowers-thigh-alex-stefani-gothenburg.png",
+    "createdAt": "2026-12-21T21:38:47+00:00",
+    "tags": [
+      "Floral",
+      "Illustrative",
+      "Portrait",
+      "Thigh"
+    ],
+    "title": "Portrait and flowers thigh tattoo",
+    "description": "Illustrative portrait framed by flowers on the thigh by Alex Stefani in Gothenburg",
+    "category": "Floral"
+  },
+  {
+    "publicId": "koala-family-forearm-alex-stefani-gothenburg",
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889123/koala-family-forearm-alex-stefani-gothenburg.png",
+    "fullUrl": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889123/koala-family-forearm-alex-stefani-gothenburg.png",
+    "createdAt": "2026-12-21T21:38:43+00:00",
+    "tags": [
+      "Animals",
+      "Black and grey",
+      "Forearm"
+    ],
+    "title": "Koala family forearm tattoo",
+    "description": "Black and grey koala family tattoo on the forearm by Alex Stefani in Gothenburg",
+    "category": "Animals"
+  },
+  {
+    "publicId": "blackwork-chrysanthemum-thigh-alex-stefani-gothenburg",
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889108/blackwork-chrysanthemum-thigh-alex-stefani-gothenburg.png",
+    "fullUrl": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889108/blackwork-chrysanthemum-thigh-alex-stefani-gothenburg.png",
+    "createdAt": "2026-12-21T21:38:28+00:00",
+    "tags": [
+      "Blackwork",
+      "Floral",
+      "Graphic",
+      "Thigh"
+    ],
+    "title": "Blackwork chrysanthemum thigh tattoo",
+    "description": "Graphic chrysanthemum on the thigh with curved petals and bold black leaves by Alex Stefani in Gothenburg",
+    "category": "Blackwork"
+  },
+  {
     "publicId": "IMG_4307_eiy8em",
     "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788219318/IMG_4307_eiy8em.jpg",
     "fullUrl": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1788219318/IMG_4307_eiy8em.jpg",

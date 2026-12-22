@@ -882,5 +882,275 @@ export const PORTFOLIO_SEO: Record<string, PortfolioSeo> = {
       "svartgrå",
       "black and grey"
     ]
+  },
+  "pink-peony-forearm-alex-stefani-gothenburg": {
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889172/pink-peony-forearm-alex-stefani-gothenburg.jpg",
+    "title": {
+      "sv": "Rosa pion på underarmen",
+      "en": "Pink peony forearm tattoo"
+    },
+    "alt": {
+      "sv": "Rosa pion med överlappande kronblad och mörkare blad på underarmen av Alex Stefani i Göteborg",
+      "en": "Pink floral peony with layered petals and darker leaves on the forearm by Alex Stefani in Gothenburg"
+    },
+    "terms": [
+      "Colour",
+      "Floral",
+      "Forearm",
+      "Neo-traditional",
+      "färg",
+      "color",
+      "blommor",
+      "blommotiv",
+      "underarm",
+      "neo-traditionell"
+    ]
+  },
+  "seaweed-botanical-forearm-alex-stefani-gothenburg": {
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889168/seaweed-botanical-forearm-alex-stefani-gothenburg.png",
+    "title": {
+      "sv": "Sjögräsinspirerad botanisk underarmstatuering",
+      "en": "Seaweed-inspired botanical forearm tattoo"
+    },
+    "alt": {
+      "sv": "Svajande sjögräsinspirerade botaniska linjer längs underarmen av Alex Stefani i Göteborg",
+      "en": "Flowing seaweed-like botanical linework along the forearm by Alex Stefani in Gothenburg"
+    },
+    "terms": [
+      "Blackwork",
+      "Botanical",
+      "Forearm",
+      "Linework",
+      "botaniskt",
+      "underarm",
+      "linjearbete"
+    ]
+  },
+  "seaweed-botanical-upper-arm-alex-stefani-gothenburg": {
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889164/seaweed-botanical-upper-arm-alex-stefani-gothenburg.png",
+    "title": {
+      "sv": "Sjögräsinspirerad botanisk överarmstatuering",
+      "en": "Seaweed-inspired botanical upper arm tattoo"
+    },
+    "alt": {
+      "sv": "Svajande sjögräsinspirerade botaniska former på överarmen av Alex Stefani i Göteborg",
+      "en": "Flowing seaweed-like botanical forms on the upper arm by Alex Stefani in Gothenburg"
+    },
+    "terms": [
+      "Blackwork",
+      "Botanical",
+      "Linework",
+      "Upper arm",
+      "botaniskt",
+      "linjearbete",
+      "överarm"
+    ]
+  },
+  "raccoon-clown-thigh-alex-stefani-gothenburg": {
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889161/raccoon-clown-thigh-alex-stefani-gothenburg.png",
+    "title": {
+      "sv": "Tvättbjörnsclown på låret",
+      "en": "Raccoon clown thigh tattoo"
+    },
+    "alt": {
+      "sv": "Illustrativ tvättbjörn i mönstrad clowndräkt på låret av Alex Stefani i Göteborg",
+      "en": "Illustrative raccoon wearing a patterned clown costume on the thigh by Alex Stefani in Gothenburg"
+    },
+    "terms": [
+      "Animals",
+      "Black and grey",
+      "Illustrative",
+      "Thigh",
+      "djur",
+      "svartgrått",
+      "svart och gråskala",
+      "illustrativ",
+      "lår"
+    ]
+  },
+  "skeleton-and-skulls-thigh-alex-stefani-gothenburg": {
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889156/skeleton-and-skulls-thigh-alex-stefani-gothenburg.png",
+    "title": {
+      "sv": "Skelett och dödskallar på låret",
+      "en": "Skeleton and skulls thigh tattoo"
+    },
+    "alt": {
+      "sv": "Skelett omgivet av dödskallar i svartgrått på låret av Alex Stefani i Göteborg",
+      "en": "Black and grey skeleton surrounded by skulls on the thigh by Alex Stefani in Gothenburg"
+    },
+    "terms": [
+      "Black and grey",
+      "Dark art",
+      "Illustrative",
+      "Thigh",
+      "svartgrått",
+      "svart och gråskala",
+      "illustrativ",
+      "lår"
+    ]
+  },
+  "bird-chrysanthemum-blackwork-backpiece-alex-stefani-gothenburg": {
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889152/bird-chrysanthemum-blackwork-backpiece-alex-stefani-gothenburg.png",
+    "title": {
+      "sv": "Fågel och krysantemum i blackwork på ryggen",
+      "en": "Bird and chrysanthemum blackwork backpiece"
+    },
+    "alt": {
+      "sv": "Storskaligt blackwork-ryggstycke med fågel, utbredda vingar och blommor av Alex Stefani i Göteborg",
+      "en": "Large blackwork backpiece with a bird, spread wings and floral elements by Alex Stefani in Gothenburg"
+    },
+    "terms": [
+      "Backpiece",
+      "Blackwork",
+      "Floral",
+      "Japanese",
+      "ryggtatuering",
+      "blommor",
+      "blommotiv",
+      "japansk"
+    ]
+  },
+  "deadpool-teddy-forearm-alex-stefani-gothenburg": {
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889149/deadpool-teddy-forearm-alex-stefani-gothenburg.png",
+    "title": {
+      "sv": "Deadpool med nalle på underarmen",
+      "en": "Deadpool with teddy bear forearm tattoo"
+    },
+    "alt": {
+      "sv": "Färgstarkt serietidningsinspirerat motiv av Deadpool med en nalle på underarmen av Alex Stefani i Göteborg",
+      "en": "Colourful comic-inspired Deadpool holding a teddy bear on the forearm by Alex Stefani in Gothenburg"
+    },
+    "terms": [
+      "Colour",
+      "Comic",
+      "Forearm",
+      "Illustrative",
+      "färg",
+      "color",
+      "underarm",
+      "illustrativ"
+    ]
+  },
+  "sword-playing-card-torso-alex-stefani-gothenburg": {
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889144/sword-playing-card-torso-alex-stefani-gothenburg.png",
+    "title": {
+      "sv": "Svärd och spelkort på bålen",
+      "en": "Sword and playing card torso tattoo"
+    },
+    "alt": {
+      "sv": "Grafiskt motiv av ett svärd korsande ett spelkort på bålen av Alex Stefani i Göteborg",
+      "en": "Graphic sword crossing a playing card on the torso by Alex Stefani in Gothenburg"
+    },
+    "terms": [
+      "Blackwork",
+      "Graphic",
+      "Torso",
+      "grafisk",
+      "bål"
+    ]
+  },
+  "japanese-bird-chrysanthemum-backpiece-alex-stefani-gothenburg": {
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889138/japanese-bird-chrysanthemum-backpiece-alex-stefani-gothenburg.png",
+    "title": {
+      "sv": "Japanskt inspirerat ryggstycke med fågel och krysantemum",
+      "en": "Japanese-inspired bird and chrysanthemum backpiece"
+    },
+    "alt": {
+      "sv": "Stort ryggstycke med fågel, krysantemum, svepande fjädrar och starka svarta kontraster av Alex Stefani i Göteborg",
+      "en": "Large back tattoo with a bird, chrysanthemums, sweeping feathers and strong dark contrast by Alex Stefani in Gothenburg"
+    },
+    "terms": [
+      "Backpiece",
+      "Blackwork",
+      "Floral",
+      "Japanese",
+      "ryggtatuering",
+      "blommor",
+      "blommotiv",
+      "japansk"
+    ]
+  },
+  "round-orange-forearm-tattoo-alex-stefani-gothenburg": {
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889130/round-orange-forearm-tattoo-alex-stefani-gothenburg.png",
+    "title": {
+      "sv": "Runt orangefärgat underarmsmotiv",
+      "en": "Round orange forearm tattoo"
+    },
+    "alt": {
+      "sv": "Litet runt orangefärgat motiv med segment och mörka konturer på underarmen av Alex Stefani i Göteborg",
+      "en": "Small circular orange motif with segmented interior and dark outlines on the forearm by Alex Stefani in Gothenburg"
+    },
+    "terms": [
+      "Colour",
+      "Forearm",
+      "Graphic",
+      "färg",
+      "color",
+      "underarm",
+      "grafisk"
+    ]
+  },
+  "portrait-and-flowers-thigh-alex-stefani-gothenburg": {
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889127/portrait-and-flowers-thigh-alex-stefani-gothenburg.png",
+    "title": {
+      "sv": "Porträtt och blommor på låret",
+      "en": "Portrait and flowers thigh tattoo"
+    },
+    "alt": {
+      "sv": "Illustrativt porträtt inramat av blommor på låret av Alex Stefani i Göteborg",
+      "en": "Illustrative portrait framed by flowers on the thigh by Alex Stefani in Gothenburg"
+    },
+    "terms": [
+      "Floral",
+      "Illustrative",
+      "Portrait",
+      "Thigh",
+      "blommor",
+      "blommotiv",
+      "illustrativ",
+      "porträtt",
+      "lår"
+    ]
+  },
+  "koala-family-forearm-alex-stefani-gothenburg": {
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889123/koala-family-forearm-alex-stefani-gothenburg.png",
+    "title": {
+      "sv": "Koalafamilj på underarmen",
+      "en": "Koala family forearm tattoo"
+    },
+    "alt": {
+      "sv": "Koalafamilj i svart och gråskala på underarmen av Alex Stefani i Göteborg",
+      "en": "Black and grey koala family tattoo on the forearm by Alex Stefani in Gothenburg"
+    },
+    "terms": [
+      "Animals",
+      "Black and grey",
+      "Forearm",
+      "djur",
+      "svartgrått",
+      "svart och gråskala",
+      "underarm"
+    ]
+  },
+  "blackwork-chrysanthemum-thigh-alex-stefani-gothenburg": {
+    "url": "https://res.cloudinary.com/dgp6lc4xj/image/upload/v1797889108/blackwork-chrysanthemum-thigh-alex-stefani-gothenburg.png",
+    "title": {
+      "sv": "Blackwork-krysantemum på låret",
+      "en": "Blackwork chrysanthemum thigh tattoo"
+    },
+    "alt": {
+      "sv": "Grafisk krysantemum på låret med svepande kronblad och kraftiga svarta blad av Alex Stefani i Göteborg",
+      "en": "Graphic chrysanthemum on the thigh with curved petals and bold black leaves by Alex Stefani in Gothenburg"
+    },
+    "terms": [
+      "Blackwork",
+      "Floral",
+      "Graphic",
+      "Thigh",
+      "blommor",
+      "blommotiv",
+      "grafisk",
+      "lår"
+    ]
   }
 };
