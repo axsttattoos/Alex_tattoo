@@ -1,9 +1,12 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { GoogleSheetsService } from './google-sheets.service';
+import { TATTOO_STYLES, stylePath } from '../data/tattoo-styles';
+import { CMS_TRANSLATIONS } from '../data/cms-translations';
 
 export type Lang = 'sv' | 'en';
-export type SitePage = 'home' | 'gallery' | 'contact' | 'privacy';
-export const SITE_PATHS: Record<Lang, Record<SitePage, string>> = {
+export type CorePage = 'home' | 'gallery' | 'contact' | 'privacy';
+export type SitePage = CorePage | `style:${string}`;
+export const SITE_PATHS: Record<Lang, Record<CorePage, string>> = {
     sv: { home: '/', gallery: '/galleri', contact: '/kontakt', privacy: '/gdpr' },
     en: { home: '/en', gallery: '/en/gallery', contact: '/en/contact', privacy: '/en/privacy' }
 };
@@ -68,11 +71,16 @@ export class TranslationService {
         this.page.set(page);
     }
     path(page: SitePage = this.page(), lang: Lang = this.lang()): string {
-        return SITE_PATHS[lang][page];
+        if (page.startsWith('style:')) {
+            const style = TATTOO_STYLES.find(s => 'style:'+s.id === page);
+            return style ? stylePath(style,lang) : SITE_PATHS[lang].gallery;
+        }
+        return SITE_PATHS[lang][page as CorePage];
     }
     t(key: string): string {
         const lang = this.lang();
         const value = this.translations()[key]?.[lang];
-        return value || fallback[key]?.[lang] || this.translations()[key]?.['sv'] || (key === 'banner' ? '' : key);
+        if (key === 'banner') return value || '';
+        return value || CMS_TRANSLATIONS[key]?.[lang] || fallback[key]?.[lang] || this.translations()[key]?.['sv'] || key;
     }
 }

@@ -1,12 +1,13 @@
 import { Injectable, inject } from '@angular/core';
 import { Title, Meta } from '@angular/platform-browser';
 import { DOCUMENT } from '@angular/common';
-import { Lang, SitePage, SITE_PATHS } from './translation.service';
+import { Lang, SitePage, CorePage, SITE_PATHS, TranslationService } from './translation.service';
+import { TATTOO_STYLES } from '../data/tattoo-styles';
 import { ContactInfo } from '../models/sheets.model';
 
 const BASE = 'https://axst.se';
-const urlFor = (lang: Lang, page: SitePage) => BASE + SITE_PATHS[lang][page].replace(/\/?$/, '/');
-export const PAGE_SEO: Record<Lang, Record<SitePage, {title:string;description:string}>> = {
+
+export const PAGE_SEO: Record<Lang, Record<CorePage, {title:string;description:string}>> = {
     sv: {
         home: {title:'Alex Stefani – Tatuerare i Göteborg | AXST Tattoos',description:'Alex Stefani på Unikum Tattoo i Göteborg. Över 12 års erfarenhet av personliga tatueringar: japanskt, blackwork, anime, grafiskt och fineline.'},
         gallery:{title:'Tatueringsgalleri Göteborg | Alex Stefani – AXST Tattoos',description:'Se Alex Stefanis egna tatueringar i japansk stil, blackwork, anime, grafik, fineline, färg och svartgrått. Utforska portfolion i Göteborg.'},
@@ -26,9 +27,15 @@ export class SeoService {
     private titleService = inject(Title);
     private meta = inject(Meta);
     private document = inject(DOCUMENT);
+    private translation = inject(TranslationService);
 
     apply(lang: Lang, page: SitePage): void {
-        const config = PAGE_SEO[lang][page];
+        const style = TATTOO_STYLES.find(s => 'style:'+s.id === page);
+        const config = style ? {
+            title: lang === 'sv' ? style.sv+' i Göteborg | Alex Stefani – AXST' : style.en+' in Gothenburg | Alex Stefani – AXST',
+            description: lang === 'sv' ? 'Se '+style.sv.toLowerCase()+' av Alex Stefani på Unikum Tattoo i Göteborg. Utforska originalmotiv och boka en konsultation.' : 'Explore '+style.en.toLowerCase()+' by Alex Stefani at Unikum Tattoo in Gothenburg, Sweden. Browse original work and request a consultation.'
+        } : PAGE_SEO[lang][page as CorePage];
+        const urlFor = (l: Lang,p: SitePage) => BASE + this.translation.path(p,l).replace(/\/?$/, '/');
         const url = urlFor(lang,page);
         this.document.documentElement.lang = lang;
         this.titleService.setTitle(config.title);
@@ -49,7 +56,7 @@ export class SeoService {
         script.id = 'schema-web-page';
         script.type = 'application/ld+json';
         script.textContent = JSON.stringify({
-            '@context':'https://schema.org', '@type':page==='gallery'?'CollectionPage':page==='contact'?'ContactPage':'WebPage',
+            '@context':'https://schema.org', '@type':(page==='gallery'||style)?'CollectionPage':page==='contact'?'ContactPage':'WebPage',
             '@id':url+'#page', url, name:config.title, description:config.description, inLanguage:lang,
             isPartOf:{'@type':'WebSite','@id':BASE+'/#website',name:'AXST Tattoos',url:BASE+'/'}
         });

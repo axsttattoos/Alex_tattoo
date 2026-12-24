@@ -1,0 +1,7 @@
+# SEO phase 2 — bilingual style collections
+
+Nine collections in Swedish and English (18 new pages). The original four page pairs, Cloudinary source, booking route and Google Sheets configuration are preserved. Each collection displays a subset of the existing 59 actual public portfolio photographs using previously verified style metadata, unique descriptive content, localized captions, crawlable links, reciprocal hreflang, canonical URLs, and original booking-reference links. No photo is uploaded or duplicated in the main gallery. Style pages are linked from the existing gallery and related collections.
+
+The sitemap build step adds all 18 localized routes and their image URLs. SEO checks inspect the HTML after prerender and verify the collection image counts against the sitemap. The production Angular build passed with 28 static routes (26 listed canonical URLs); initial JS/CSS size remains above the 500 kB warning budget at 703.25 kB. No ranking or traffic claim is made.
+
+Deployment needs the existing production Google Sheets public client configuration and the direct-upload packaging step, with the original API Worker kept in place. The local validation build uses offline CMS fallback where live config is absent; do not deploy it over production without restoring the actual production settings. Confirm preview and booking form, then get approval for production. Google Search Console sitemap submission, URL inspection, actual search metrics and verified crawler access remain separate follow-up work.

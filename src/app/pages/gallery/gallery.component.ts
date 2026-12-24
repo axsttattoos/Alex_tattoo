@@ -11,6 +11,7 @@ import { InputIconModule } from 'primeng/inputicon';
 import { ChipModule } from 'primeng/chip';
 import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
+import { TATTOO_STYLES, stylePath } from '../../data/tattoo-styles';
 import { GalleryItem } from '../../models/sheets.model';
 import { toSignal } from '@angular/core/rxjs-interop';
 
@@ -72,6 +73,8 @@ export class GalleryComponent {
   lang = this.translation.lang;
 
 
+  readonly collections = TATTOO_STYLES;
+  readonly stylePath = stylePath;
   readonly styles = [
     {sv:'Japanskt och neo-japanskt',en:'Japanese and neo-Japanese',svText:'Kompositioner med tydliga konturer, rytm och motiv som kan anpassas till större ytor, som arm eller ben.',enText:'Strong contours, rhythm and compositions that can follow larger areas such as arms or legs.'},
     {sv:'Blackwork, dark art och ornamentalt',en:'Blackwork, dark art and ornamental',svText:'Svarta ytor och negativt utrymme skapar kontrast; placering och skala formar helheten.',enText:'Solid black and negative space build contrast; placement and scale shape the overall design.'},

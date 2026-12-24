@@ -90,6 +90,11 @@
                 </div>
             }
         </div>
+        <nav class="flex flex-wrap gap-4 mt-8" [attr.aria-label]="lang()==='sv'?'Utforska tatueringsstilar':'Explore tattoo styles'">
+            @for (style of collections; track style.id) {
+                <a [routerLink]="stylePath(style,lang())" class="text-brand-gold underline underline-offset-4">{{style[lang()]}}</a>
+            }
+        </nav>
         <a [routerLink]="path('contact')" class="mt-8 inline-block text-brand-gold underline underline-offset-4">{{ lang() === 'sv' ? 'Diskutera ditt motiv med Alex' : 'Discuss your tattoo idea with Alex' }}</a>
     </section>
 

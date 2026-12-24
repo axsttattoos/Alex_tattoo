@@ -19,3 +19,16 @@ for (const pair of pages) {
 }
 assert.match(sitemap,/<image:image>/,'Missing image sitemap entries');
 console.log('SEO checks passed for all eight prerendered pages and gallery images.');
+const styles = [...sitemap.matchAll(/<url>\s*<loc>https:\/\/axst\.se\/((?:galleri|en\/gallery)\/[^<]+)<\/loc>([\s\S]*?)<\/url>/g)];
+assert.equal(styles.length,18,'Expected nine bilingual portfolio collections');
+for(const [_,path,block] of styles) {
+  const html = await readFile(new URL(path+'index.html',root),'utf8');
+  assert.match(html,new RegExp('<html[^>]*lang="'+(path.startsWith('en/')?'en':'sv')+'"'));
+  assert.ok(html.includes('href="'+base+path+'"'));
+  assert.equal([...html.matchAll(/<h1[ >]/g)].length,1,'Expected one H1: '+path);
+  for(const [_,href] of block.matchAll(/<xhtml:link[^>]*href="([^"]+)"/g)) assert.ok(html.includes('href="'+href+'"'));
+  const images = [...block.matchAll(/<image:image>/g)].length;
+  assert.ok(images>=3,'Insufficient portfolio examples: '+path);
+  assert.equal([...html.matchAll(/<img[^>]*src="https:\/\/res\.cloudinary\.com\//g)].length,images,'Portfolio count mismatch: '+path);
+}
+console.log('SEO checks passed for all 18 bilingual style pages.');
